@@ -1,0 +1,1 @@
+print ("Ply is installed correctly.")

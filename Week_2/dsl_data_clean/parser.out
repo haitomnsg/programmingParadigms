@@ -1,0 +1,87 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> command
+Rule 1     command -> LOAD STRING
+Rule 2     command -> VIEW
+Rule 3     command -> SHOW
+Rule 4     command -> SAVE STRING
+
+Terminals, with rules where they appear
+
+LOAD                 : 1
+SAVE                 : 4
+SHOW                 : 3
+STRING               : 1 4
+VIEW                 : 2
+error                : 
+
+Nonterminals, with rules where they appear
+
+command              : 0
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . command
+    (1) command -> . LOAD STRING
+    (2) command -> . VIEW
+    (3) command -> . SHOW
+    (4) command -> . SAVE STRING
+
+    LOAD            shift and go to state 2
+    VIEW            shift and go to state 3
+    SHOW            shift and go to state 4
+    SAVE            shift and go to state 5
+
+    command                        shift and go to state 1
+
+state 1
+
+    (0) S' -> command .
+
+
+
+state 2
+
+    (1) command -> LOAD . STRING
+
+    STRING          shift and go to state 6
+
+
+state 3
+
+    (2) command -> VIEW .
+
+    $end            reduce using rule 2 (command -> VIEW .)
+
+
+state 4
+
+    (3) command -> SHOW .
+
+    $end            reduce using rule 3 (command -> SHOW .)
+
+
+state 5
+
+    (4) command -> SAVE . STRING
+
+    STRING          shift and go to state 7
+
+
+state 6
+
+    (1) command -> LOAD STRING .
+
+    $end            reduce using rule 1 (command -> LOAD STRING .)
+
+
+state 7
+
+    (4) command -> SAVE STRING .
+
+    $end            reduce using rule 4 (command -> SAVE STRING .)
+
